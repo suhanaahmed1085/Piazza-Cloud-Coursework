@@ -15,10 +15,11 @@ Using pydantic to ensure that the data was in the right format for the email/pas
 
 ---
 
-## Milestone 3: [Name of Milestone 1]
-* **Date:** YYYY-MM-DD
-* **Summary:** Briefly describe what you built, fixed, or configured.
-* **Challenges & Solutions:** Note any roadblocks you ran into and how you resolved them.
+## Milestone 3: [Login]
+* **Date:** 2026-11-24
+* **Summary:** Created the login part of the backend where you require an email and password
+* **Challenges & Solutions:** Login currently returns 500 Internal Server Error as I did not import User from the models.py file so the function stopped before it checked the password. 
+Also had issues with auth.py where a brand new email was getting the error that it was already registered, this was because i originally required username but then i removed that requirement from the python file but then had to create a new users table which had no username in it from the old table which did store username. 
 
 ---
 
