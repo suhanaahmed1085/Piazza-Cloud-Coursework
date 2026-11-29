@@ -20,3 +20,13 @@ class UserLogin(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str
+
+class PostCreate(BaseModel):
+    title: str = Field(min_length=1, max_length=100)
+    content: str = Field(min_length=1)
+
+class PostResponse(PostCreate):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    author_id: int

@@ -22,3 +22,12 @@ def create_access_token(user_id: int) -> str:
         secret,
         algorithm="HS256",
     )
+
+def decode_access_token(token: str) -> int:
+    payload = jwt.decode(
+        token,
+        JWT_SECRET,
+        algorithms=[ALGORITHM],
+        options={"require": ["sub", "exp"]},
+    )
+    return int(payload["sub"])
