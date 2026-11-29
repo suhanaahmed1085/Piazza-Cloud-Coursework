@@ -1,8 +1,14 @@
-from sqlalchemy import Column, Integer, String
-from piazza_app.database import Base
-from sqlalchemy import Column, ForeignKey, Integer, String, Text
+from datetime import datetime, timezone
 
-# describing the data stored in the database
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy.orm import relationship
+
+from piazza_app.database import Base
+
+def utc_now():
+    # Current UTC time, stored without timezone info because SQLite drops it anyway
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
 class User(Base):
     __tablename__ = "users"
 
@@ -17,3 +23,16 @@ class Post(Base):
     title = Column(String(200), nullable=False)
     content = Column(Text, nullable=False)
     author_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    created_at = Column(DateTime, nullable=False)
+    expires_at = Column(DateTime, nullable=False)
+
+    author = relationship("User")
+    topics = relationship("PostTopic", cascade="all, delete-orphan")
+
+# a post can have several topics so its listed seperately
+
+class PostTopic(Base):
+    __tablename__ = "post_topics"
+
+    post_id = Column(Integer, ForeignKey("posts.id"), primary_key=True)
+    topic = Column(String(20), primary_key=True)

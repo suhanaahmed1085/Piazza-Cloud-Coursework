@@ -24,15 +24,15 @@ Also had issues with auth.py where a brand new email was getting the error that 
 ---
 
 ## Milestone 4: [Posts]
-* **Date:** 2026-11-29
+* **Date:** 2026-11-28
 * **Summary:** I configured the posts part of the task, adding 
 * **Challenges & Solutions:** Got an internal 500 error when developing which i need to explore why it is wrong, problem was that the post function was not able to access the token but login was able to. So I had to change decode_access_token() which now gets the key the same way login does. 
 
 ---
 
-## Milestone 5: [Name of Milestone]
-* **Date:** YYYY-MM-DD
-* **Summary:** Briefly describe what you built, fixed, or configured.
+## Milestone 5: [Editing Posts]
+* **Date:** 2026-11-28
+* **Summary:** I added extra features to the post process such as the topics part and the timestamps required. 
 * **Challenges & Solutions:** Note any roadblocks you ran into and how you resolved them.
 
 ---

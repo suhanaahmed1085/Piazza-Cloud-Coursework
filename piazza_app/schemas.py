@@ -1,4 +1,8 @@
-from pydantic import BaseModel, ConfigDict, Field
+from datetime import datetime
+from enum import Enum
+from typing import List
+
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 # this checks the format of the registration
 class UserCreate(BaseModel):
@@ -21,12 +25,52 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str
 
+# class PostCreate(BaseModel):
+#     title: str = Field(min_length=1, max_length=100)
+#     content: str = Field(min_length=1)
+
+# class PostResponse(PostCreate):
+#     model_config = ConfigDict(from_attributes=True)
+
+#     id: int
+#     author_id: int
+
+class Topic(str, Enum):
+    politics = "Politics"
+    health = "Health"
+    sport = "Sport"
+    tech = "Tech"
+
 class PostCreate(BaseModel):
-    title: str = Field(min_length=1, max_length=100)
-    content: str = Field(min_length=1)
+    title: str = Field(max_length=200)
+    content: str
+    topics: List[Topic] = Field(min_length=1)
+    expires_in_minutes: int = Field(gt=0)
 
-class PostResponse(PostCreate):
-    model_config = ConfigDict(from_attributes=True)
+    @field_validator("title", "content")
+    @classmethod
+    def must_not_be_blank(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("must contain non-whitespace text")
+        return value
 
+    @field_validator("topics")
+    @classmethod
+    def remove_duplicate_topics(cls, value: List[Topic]) -> List[Topic]:
+        return list(dict.fromkeys(value))
+
+class PostResponse(BaseModel):
     id: int
     author_id: int
+    author_email: str
+    title: str
+    content: str
+    topics: List[Topic]
+    created_at: datetime
+    expires_at: datetime
+    status: str
+    likes: int
+    dislikes: int
+    comments: List[str] 
+
