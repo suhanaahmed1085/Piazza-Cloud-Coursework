@@ -21,10 +21,11 @@ class Post(Base):
 
     id = Column(Integer, primary_key=True)
     title = Column(String(200), nullable=False)
-    content = Column(Text, nullable=False)
+    body = Column(Text, nullable=False)
     author_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     created_at = Column(DateTime, nullable=False)
     expires_at = Column(DateTime, nullable=False)
+    reactions = relationship("Reaction", cascade="all, delete-orphan")
 
     author = relationship("User")
     topics = relationship("PostTopic", cascade="all, delete-orphan")
@@ -36,3 +37,10 @@ class PostTopic(Base):
 
     post_id = Column(Integer, ForeignKey("posts.id"), primary_key=True)
     topic = Column(String(20), primary_key=True)
+
+class Reaction(Base):
+    __tablename__ = "reactions"
+
+    post_id = Column(Integer, ForeignKey("posts.id"), primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), primary_key=True)
+    value = Column(String(10), nullable=False)  # "like" or "dislike"

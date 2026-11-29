@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-DATABASE_URL = "sqlite:///./piazza_dev_v3.db"
+DATABASE_URL = "sqlite:///./piazza_dev_v4.db"
 
 engine = create_engine(
     DATABASE_URL,

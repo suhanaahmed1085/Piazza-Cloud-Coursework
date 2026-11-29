@@ -10,3 +10,8 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI()
 app.include_router(auth_router)
 app.include_router(posts_router)
+
+# 
+@app.get("/health")
+def health():
+    return {"status": "ok"}
