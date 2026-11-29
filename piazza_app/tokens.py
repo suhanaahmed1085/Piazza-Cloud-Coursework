@@ -24,10 +24,15 @@ def create_access_token(user_id: int) -> str:
     )
 
 def decode_access_token(token: str) -> int:
+    secret = os.environ.get("JWT_SECRET")
+
+    if not secret:
+        raise RuntimeError("JWT_SECRET must be configured")
+
     payload = jwt.decode(
         token,
-        JWT_SECRET,
-        algorithms=[ALGORITHM],
+        secret,
+        algorithms=["HS256"],
         options={"require": ["sub", "exp"]},
     )
     return int(payload["sub"])
