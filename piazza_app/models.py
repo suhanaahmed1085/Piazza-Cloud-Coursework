@@ -26,6 +26,7 @@ class Post(Base):
     created_at = Column(DateTime, nullable=False)
     expires_at = Column(DateTime, nullable=False)
     reactions = relationship("Reaction", cascade="all, delete-orphan")
+    comments = relationship("Comment", cascade="all, delete-orphan", order_by="Comment.id")
 
     author = relationship("User")
     topics = relationship("PostTopic", cascade="all, delete-orphan")
@@ -44,3 +45,14 @@ class Reaction(Base):
     post_id = Column(Integer, ForeignKey("posts.id"), primary_key=True)
     user_id = Column(Integer, ForeignKey("users.id"), primary_key=True)
     value = Column(String(10), nullable=False)  # "like" or "dislike"
+
+class Comment(Base):
+    __tablename__ = "comments"
+
+    id = Column(Integer, primary_key=True)
+    post_id = Column(Integer, ForeignKey("posts.id"), nullable=False, index=True)
+    author_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    body = Column(Text, nullable=False)
+    created_at = Column(DateTime, nullable=False)
+
+    author = relationship("User")

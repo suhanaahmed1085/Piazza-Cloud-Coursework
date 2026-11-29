@@ -7,7 +7,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from piazza_app.database import get_db
-from piazza_app.models import Post, PostTopic, Reaction, User, utc_now
+from piazza_app.models import Post, PostTopic, Reaction, User, utc_now, Comment
 from piazza_app.schemas import (
     PostCreate,
     PostResponse,
@@ -15,6 +15,8 @@ from piazza_app.schemas import (
     ReactionCounts,
     ReactionRequest,
     Topic,
+    CommentCreate,
+    CommentResponse,
 )
 from piazza_app.tokens import decode_access_token
 
@@ -50,6 +52,17 @@ def count_reactions(post: Post):
     dislikes = sum(1 for r in post.reactions if r.value == "dislike")
     return likes, dislikes
 
+def to_comment_response(comment: Comment) -> CommentResponse:
+    return CommentResponse(
+        id=comment.id,
+        post_id=comment.post_id,
+        author_id=comment.author_id,
+        author_email=comment.author.email,
+        body=comment.body,
+        created_at=comment.created_at.replace(tzinfo=timezone.utc),
+    )
+
+
 def to_post_response(post: Post) -> PostResponse:
     now = utc_now()
     likes, dislikes = count_reactions(post)
@@ -65,7 +78,7 @@ def to_post_response(post: Post) -> PostResponse:
         status=PostStatus.live if now < post.expires_at else PostStatus.expired,
         likes=likes,
         dislikes=dislikes,
-        comments=[],
+        comments=[to_comment_response(c) for c in post.comments],
     )
 
 @router.post("", response_model=PostResponse, status_code=201)
@@ -162,3 +175,31 @@ def set_reaction(
     likes, dislikes = count_reactions(post)
     return ReactionCounts(post_id=post.id, likes=likes, dislikes=dislikes)
 
+@router.post("/{post_id}/comments", response_model=CommentResponse, status_code=201)
+def add_comment(
+    post_id: int,
+    comment_data: CommentCreate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    # 1. Does the post exist?
+    post = db.get(Post, post_id)
+    if post is None:
+        raise HTTPException(status_code=404, detail="Post not found")
+
+    # 2. Is it still live?
+    now = utc_now()
+    if now >= post.expires_at:
+        raise HTTPException(status_code=409, detail="Post has expired")
+
+    # 3. Save the comment (authors may comment on their own posts)
+    comment = Comment(
+        post_id=post.id,
+        author_id=current_user.id,
+        body=comment_data.body,
+        created_at=now,
+    )
+    db.add(comment)
+    db.commit()
+    db.refresh(comment)
+    return to_comment_response(comment)

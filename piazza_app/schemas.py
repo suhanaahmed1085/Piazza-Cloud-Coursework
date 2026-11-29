@@ -75,6 +75,26 @@ class PostCreate(BaseModel):
             raise ValueError("must be later than the current time")
         return value
 
+
+class CommentCreate(BaseModel):
+    body: str
+
+    @field_validator("body")
+    @classmethod
+    def must_not_be_blank(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("must contain non-whitespace text")
+        return value
+
+class CommentResponse(BaseModel):
+    id: int
+    post_id: int
+    author_id: int
+    author_email: str
+    body: str
+    created_at: datetime
+
 class PostResponse(BaseModel):
     id: int
     author_id: int
@@ -87,7 +107,7 @@ class PostResponse(BaseModel):
     status: PostStatus
     likes: int
     dislikes: int
-    comments: List[str] 
+    comments: List[CommentResponse]
 
 class PostStatus(str, Enum):
     live = "Live"
