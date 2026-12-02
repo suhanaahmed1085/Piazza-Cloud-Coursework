@@ -16,7 +16,6 @@ def pick_most_active(posts: List[Post]) -> Optional[Post]:
 
     def ranking(post: Post):
         likes, dislikes = count_reactions(post)
-        # Highest score, then newest, then lowest id
         return (likes + dislikes, post.created_at, -post.id)
 
     return max(posts, key=ranking)

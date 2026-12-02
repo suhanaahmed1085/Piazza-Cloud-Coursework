@@ -37,10 +37,10 @@ Also had issues with auth.py where a brand new email was getting the error that 
 
 ---
 
-## Milestone 6: [Name of Milestone]
+## Milestone 6: [Preparing the app]
 * **Date:** YYYY-MM-DD
-* **Summary:** Briefly describe what you built, fixed, or configured.
-* **Challenges & Solutions:** Note any roadblocks you ran into and how you resolved them.
+* **Summary:** making changes to prepare the app for containerisation
+* **Challenges & Solutions:** before my current database was b eing saved inside the container which can get deleted 
 ---
 
 ## Milestone 7: [Name of Milestone]
