@@ -38,12 +38,18 @@ Also had issues with auth.py where a brand new email was getting the error that 
 ---
 
 ## Milestone 6: [Preparing the app]
-* **Date:** YYYY-MM-DD
+* **Date:** 2026-12-01
 * **Summary:** making changes to prepare the app for containerisation
-* **Challenges & Solutions:** before my current database was b eing saved inside the container which can get deleted 
+* **Challenges & Solutions:** before my current database was being saved inside the container which can get deleted 
 ---
 
-## Milestone 7: [Name of Milestone]
-* **Date:** YYYY-MM-DD
-* **Summary:** Briefly describe what you built, fixed, or configured.
-* **Challenges & Solutions:** Note any roadblocks you ran into and how you resolved them.
+## Milestone 7: [Containerisation ]
+* **Date:** 2026-12-02
+* **Summary:** Started a container today, I built an image and ran it on the VM with the piazza-data volume, tested it across 3 containers then pushed it to susuxoxo/piazza-api:1.0.0
+* **Challenges & Solutions:** An issue was that every time I stopped the VM, I got a new ip address 
+
+## Milestone 8: [Docker]
+* **Date:** 2026-12-05
+* **Summary:** 
+I started with setting up the configuration to keep the JWT secret and database outside of the image using cp .env.example .env for user to replace this with their own values. Then did docker run and published the image onto the docker website mounting the data outside/ 
+* **Challenges & Solutions:** Docker only allows one container per name so I had to delete the old container when creating a new one every time. 
