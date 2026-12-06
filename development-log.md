@@ -53,3 +53,9 @@ Also had issues with auth.py where a brand new email was getting the error that 
 * **Summary:** 
 I started with setting up the configuration to keep the JWT secret and database outside of the image using cp .env.example .env for user to replace this with their own values. Then did docker run and published the image onto the docker website mounting the data outside/ 
 * **Challenges & Solutions:** Docker only allows one container per name so I had to delete the old container when creating a new one every time. 
+
+## Milestone 9: [Kubernetes]
+* **Date:** 2026-12-05
+* **Summary:** Using the deployment.yaml and the service.yaml from the lab, I adjusted these so they would be ready for 
+* **Challenges & Solutions:** When adding the docker image into the deployment.yaml file, i missed the tag version at the end which means it couldnt find the image as I never pushed a latest tag. 
+In the current docker file I had, I also had no user line so the app runs as admin which can cause an error so I had to add that in to the deployment file. I also had to add the JWT secret into the deployment file. 
