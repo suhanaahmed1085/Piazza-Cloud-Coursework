@@ -59,3 +59,9 @@ I started with setting up the configuration to keep the JWT secret and database 
 * **Summary:** Using the deployment.yaml and the service.yaml from the lab, I adjusted these so they would be ready for 
 * **Challenges & Solutions:** When adding the docker image into the deployment.yaml file, i missed the tag version at the end which means it couldnt find the image as I never pushed a latest tag. 
 In the current docker file I had, I also had no user line so the app runs as admin which can cause an error so I had to add that in to the deployment file. I also had to add the JWT secret into the deployment file. 
+I struggled with the indentation of the yaml files specifically the deployment and how it needs to be indented. 
+
+## Milestone 10: [Tests]
+* **Date:** 2026-12-08
+* **Summary:** Creating helper functions to carry out the test functions
+* **Challenges & Solutions:** 

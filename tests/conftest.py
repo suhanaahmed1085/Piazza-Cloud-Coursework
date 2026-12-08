@@ -1,7 +1,8 @@
 import os
 import tempfile
+from tests.helpers import auth_header, login, make_post, react, register
 
-os.environ["JWT_SECRET"] = "test-secret-not-for-real-use"
+os.environ["JWT_SECRET"] = "test-secret-not-for-real-use-0123456789"
 os.environ["DATABASE_URL"] = f"sqlite:///{tempfile.mkdtemp()}/import_only.db"
 
 import pytest
@@ -63,3 +64,35 @@ def auth(client):
         token = login(client, name).json()["access_token"]
         headers[name] = auth_header(token)
     return headers
+
+
+@pytest.fixture
+def tech_posts(client, auth, clock):
+    ids = {}
+    for name in ["olga", "nick", "mary"]:
+        response = make_post(client, auth[name], clock, title=f"{name} post", hours=24)
+        ids[name] = response.json()["id"]
+    return ids
+
+@pytest.fixture
+def reacted_posts(client, auth, tech_posts):
+    react(client, auth["nick"], tech_posts["mary"], "like")
+    react(client, auth["olga"], tech_posts["mary"], "like")
+    react(client, auth["nestor"], tech_posts["nick"], "like")
+    react(client, auth["nestor"], tech_posts["mary"], "dislike")
+    return tech_posts
+
+
+@pytest.fixture
+def health_post(client, auth, clock):
+    response = make_post(
+        client, auth["nestor"], clock, title="Health post", topics=["Health"], hours=1
+    )
+    return response.json()["id"]
+
+@pytest.fixture
+def db_session(engine):
+    session_factory = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+    session = session_factory()
+    yield session
+    session.close()
