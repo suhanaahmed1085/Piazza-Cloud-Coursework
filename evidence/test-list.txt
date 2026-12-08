@@ -78,6 +78,10 @@ tests/api/test_validation.py::test_invalid_browse_filter_is_rejected_with_422[wr
 tests/api/test_validation.py::test_invalid_browse_filter_is_rejected_with_422[unknown-status]
 tests/api/test_validation.py::test_missing_post_returns_404
 tests/api/test_validation.py::test_non_integer_post_id_returns_422
+tests/api/test_validation.py::test_registration_with_invalid_email_is_rejected_with_422[no-at-sign]
+tests/api/test_validation.py::test_registration_with_invalid_email_is_rejected_with_422[no-at-sign-with-dot]
+tests/api/test_validation.py::test_registration_with_invalid_email_is_rejected_with_422[no-local-part]
+tests/api/test_validation.py::test_registration_with_invalid_email_is_rejected_with_422[no-domain]
 tests/unit/test_direct_rules.py::test_first_like_is_counted
 tests/unit/test_direct_rules.py::test_repeating_the_same_reaction_does_not_increase_the_count
 tests/unit/test_direct_rules.py::test_switching_from_like_to_dislike_replaces_the_reaction
@@ -122,6 +126,8 @@ tests/unit/test_schemas.py::test_comment_is_trimmed
 tests/unit/test_schemas.py::test_unknown_reaction_value_is_rejected
 tests/unit/test_schemas.py::test_known_reaction_values_are_accepted[like]
 tests/unit/test_schemas.py::test_known_reaction_values_are_accepted[dislike]
+tests/unit/test_schemas.py::test_user_create_rejects_an_invalid_email
+tests/unit/test_schemas.py::test_user_create_accepts_a_valid_email
 tests/unit/test_security_and_tokens.py::test_hash_is_not_the_plain_password
 tests/unit/test_security_and_tokens.py::test_correct_password_verifies
 tests/unit/test_security_and_tokens.py::test_wrong_password_does_not_verify
@@ -141,4 +147,4 @@ tests/unit/test_security_and_tokens.py::test_decoding_a_token_without_a_secret_f
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-136 tests collected in 0.03s
+142 tests collected in 0.02s
