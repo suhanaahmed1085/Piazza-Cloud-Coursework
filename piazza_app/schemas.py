@@ -9,7 +9,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, EmailStr, Field, fiel
 
 # this checks the format of the registration
 class UserCreate(BaseModel):
-    email: str = Field(min_length=5, max_length=255)
+    email: EmailStr = Field(max_length=255)
     password: str = Field(min_length=6)
 
 class UserResponse(BaseModel):

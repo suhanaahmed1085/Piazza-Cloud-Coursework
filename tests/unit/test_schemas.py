@@ -3,7 +3,8 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from pydantic import ValidationError
 
-from piazza_app.schemas import CommentCreate, PostCreate, ReactionRequest
+from piazza_app.schemas import CommentCreate, PostCreate, ReactionRequest, UserCreate
+
 
 def future():
     return datetime.now(timezone.utc) + timedelta(days=1)
@@ -66,3 +67,10 @@ def test_unknown_reaction_value_is_rejected():
 @pytest.mark.parametrize("value", ["like", "dislike"])
 def test_known_reaction_values_are_accepted(value):
     assert ReactionRequest(value=value).value.value == value
+
+def test_user_create_rejects_an_invalid_email():
+    with pytest.raises(ValidationError):
+        UserCreate(email="notanemail", password="abcdef")
+
+def test_user_create_accepts_a_valid_email():
+    assert UserCreate(email="olga@example.com", password="abcdef").email == "olga@example.com"

@@ -86,3 +86,14 @@ def test_missing_post_returns_404(client, auth):
 def test_non_integer_post_id_returns_422(client, auth):
     response = client.get("/posts/abc", headers=auth["olga"])
     assert response.status_code == 422
+
+@pytest.mark.parametrize(
+    "email",
+    ["notanemail", "missing-at-sign.com", "@example.com", "olga@"],
+    ids=["no-at-sign", "no-at-sign-with-dot", "no-local-part", "no-domain"],
+)
+def test_registration_with_invalid_email_is_rejected_with_422(client, email):
+    response = client.post(
+        "/auth/register", json={"email": email, "password": PASSWORD}
+    )
+    assert response.status_code == 422
