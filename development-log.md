@@ -33,7 +33,7 @@ Also had issues with auth.py where a brand new email was getting the error that 
 ## Milestone 5: [Editing Posts]
 * **Date:** 2026-11-28
 * **Summary:** I added extra features to the post process such as the topics part and the timestamps required. 
-* **Challenges & Solutions:** Note any roadblocks you ran into and how you resolved them.
+* **Challenges & Solutions:**
 
 ---
 
